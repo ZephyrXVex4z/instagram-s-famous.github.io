@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zephyr S-Famous | Potencia tu Instagram</title>
+    <style>
+        :root {
+            --bg-color: #0d0e15;
+            --card-bg: #161824;
+            --primary: #8a2be2;
+            --secondary: #00f2fe;
+            --text-main: #ffffff;
+            --text-muted: #a0a5c1;
+            --accent: #ff007f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Fondo con destellos difuminados */
+        .glow-bg {
+            position: absolute;
+            top: -20%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(138,43,226,0.15) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .glow-bg-2 {
+            position: absolute;
+            bottom: 10%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0,242,254,0.1) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Navbar */
+        header {
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .badge {
+            background: rgba(138, 43, 226, 0.2);
+            border: 1px solid var(--primary);
+            color: #d8b4fe;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.03); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.9; }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(45deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 2.5rem auto;
+        }
+
+        /* Características / Beneficios */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 2rem auto 5rem auto;
+            padding: 0 2rem;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(138, 43, 226, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Sección de Pago Especial */
+        .payment-notice {
+            max-width: 900px;
+            margin: 0 auto 5rem auto;
+            padding: 0 2rem;
+        }
+
+        .notice-box {
+            background: linear-gradient(135deg, rgba(22, 24, 36, 0.9) 0%, rgba(29, 14, 46, 0.9) 100%);
+            border: 1px solid rgba(255, 0, 127, 0.3);
+            border-radius: 24px;
+            padding: 3rem;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(255, 0, 127, 0.05);
+        }
+
+        .notice-box h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #ff4da6;
+        }
+
+        .notice-box .amount-badge {
+            background: rgba(0, 242, 254, 0.15);
+            border: 1px solid var(--secondary);
+            color: var(--secondary);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            display: inline-block;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin: 1rem 0 1.5rem 0;
+        }
+
+        /* Botones de Contacto */
+        .cta-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            min-width: 220px;
+        }
+
+        .btn-whatsapp {
+            background: #25d366;
+            color: #000;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            transform: scale(1.03);
+            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.5);
+        }
+
+        .btn-instagram {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(220, 39, 67, 0.3);
+        }
+
+        .btn-instagram:hover {
+            transform: scale(1.03);
+            box-shadow: 0 6px 25px rgba(220, 39, 67, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            background: #090a0f;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .notice-box { padding: 2rem 1.5rem; }
+            .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow-bg"></div>
+    <div class="glow-bg-2"></div>
+
+    <header>
+        <div class="logo">Zephyr S-Famous</div>
+    </header>
+
+    <section class="hero">
+        <div class="badge">Soporte Activo: Sábados y Domingos</div>
+        <h1>Lleva tu Instagram al <br><span>Siguiente Nivel</span></h1>
+        <p>Aumenta tu presencia digital de forma rápida, segura y con los precios más accesibles del mercado. Sin rodeos, sin complicaciones.</p>
+    </section>
+
+    <section class="features">
+        <div class="feature-card">
+            <h3>Servicio Express</h3>
+            <p>Sabemos que no te gusta esperar. Una vez coordinemos tu orden, notarás el movimiento en tu perfil en tiempo récord.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Precios Accesibles</h3>
+            <p>Paquetes diseñados para creadores de contenido, marcas y perfiles personales que buscan crecer sin gastar una fortuna.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Soporte el Finde</h3>
+            <p>¿Tienes dudas un sábado en la tarde? Despreocúpate. Atendemos de forma personalizada los fines de semana para asegurar tu tranquilidad.</p>
+        </div>
+    </section>
+
+    <section class="payment-notice">
+        <div class="notice-box">
+            <h2>Método de Pago Alternativo</h2>
+            <p>Para mayor comodidad, agilidad y mantener nuestros costos bajos, <strong>no aceptamos métodos convencionales</strong> (como PayPal, tarjetas de crédito o débito directas).</p>
+            
+            <div class="amount-badge">Monto mínimo de orden: $100</div>
+            
+            <p style="color: var(--text-muted); font-size: 0.95rem;">
+                Operamos exclusivamente mediante <strong>tarjetas de regalo (Gift Cards)</strong>. Ideal para facilitar transacciones rápidas y accesibles para todos desde cualquier lugar.
+            </p>
+        </div>
+    </section>
+
+    <section class="hero" style="margin-top: 0; margin-bottom: 6rem;">
+        <h2 style="font-size: 2rem; margin-bottom: 1rem;">¿Listo para empezar?</h2>
+        <p style="font-size: 1rem; max-width: 550px;">Escríbeme directamente por cualquiera de las vías oficiales para consultar el catálogo de precios y levantar tu pedido.</p>
+        
+        <div class="cta-container">
+            <a href="https://wa.me/529844681306?text=Hola%20Zephyr,%20me%20interesa%20adquirir%20un%20paquete%20de%20seguidores" target="_blank" class="btn btn-whatsapp">
+                Contactar por WhatsApp
+            </a>
+            <a href="https://www.instagram.com/zephyr_gl0bal?igsh=MThvM2Y2dXoycXl5cA==" target="_blank" class="btn btn-instagram">
+                Ver Instagram Oficial
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Zephyr S-Famous. Propiedad de Zephyr. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>
+
